@@ -1,16 +1,14 @@
 import io.github.bonigarcia.wdm.WebDriverManager;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-
 import java.time.Duration;
 
 public class BaseTest {
     protected WebDriver driver;
 
-    @BeforeMethod
+    @BeforeEach
     public void setup() {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
@@ -19,7 +17,7 @@ public class BaseTest {
         driver.get("https://www.btl.gov.il/Pages/default.aspx");
     }
 
-    @AfterMethod
+    @AfterEach
     public void tearDown() {
         if (driver != null) {
             driver.quit();
